@@ -97,7 +97,7 @@ def check_detail(row, line, sent, period, warnings):
 
 def check_saved_file(path: Path) -> set[str]:
     require(path.suffix.lower() == ".txt", "Choose a graduates .txt file.")
-    warnings = set()
+    warnings: set[str] = set()
     with path.open(encoding="utf-8", newline=None) as handle:
         sent, period = header_values(handle.readline().rstrip("\n").split("\t"))
         trailer_seen = False

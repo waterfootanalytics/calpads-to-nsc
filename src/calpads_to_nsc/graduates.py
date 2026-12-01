@@ -23,7 +23,7 @@ def student_names(row):
 
 
 def graduate_test_sample(rows: list[list[str]], account: dict[str, object], send_date: str) -> list[list[str]]:
-    by_school = {}
+    by_school: dict[str, list[str]] = {}
     for detail in rows[1:-1]:
         by_school.setdefault(detail[DetailColumn.ACT_CODE], detail)
     require(len(by_school) <= 1000, "The Graduate test uploader allows up to 1,000 student records per file.")

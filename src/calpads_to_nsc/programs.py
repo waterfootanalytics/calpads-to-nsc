@@ -57,8 +57,8 @@ def program_value(name: str, value: str, location: tuple[Path, int]) -> str:
 
 
 def merged_program_fields(rows: list[ProgramRow]) -> dict[DetailColumn, str]:
-    result = {}
-    first_rows = {}
+    result: dict[DetailColumn, str] = {}
+    first_rows: dict[DetailColumn, int] = {}
     for location, fields in rows:
         for name, raw in fields.items():
             column = PROGRAM_FIELDS[name]

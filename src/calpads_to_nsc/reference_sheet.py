@@ -242,7 +242,7 @@ def parse_reference(text: str) -> AccountReference:
     number = single_label(text, r"^[ \t]*Account Number:[ \t]*([0-9]{1,10})[ \t]*$")
     org = single_label(text, r"^[ \t]*Account Name:[ \t]*([^\r\n]+)$")
     expected = single_label(text, r"^[ \t]*Participating Organizations:[ \t]*([0-9]+)[ \t]*$").lstrip("0")
-    schools = {}
+    schools: dict[str, dict[str, str]] = {}
     for page_number, page in enumerate(text.split("\f"), 1):
         if page.strip():
             read_pdf_table(page, page_number, schools)
