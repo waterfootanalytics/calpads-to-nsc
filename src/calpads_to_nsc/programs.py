@@ -5,7 +5,6 @@ from pathlib import Path
 from .generate import DetailColumn
 from .reports import row_error
 
-
 PROGRAM_FIELDS = {
     "Grade8MathAssessment": DetailColumn.GRADE8_MATH_ASSESSMENT,
     "Grade8ELAAssessment": DetailColumn.GRADE8_ELA_ASSESSMENT,
@@ -58,8 +57,8 @@ def program_value(name: str, value: str, location: tuple[Path, int]) -> str:
 
 
 def merged_program_fields(rows: list[ProgramRow]) -> dict[DetailColumn, str]:
-    result = {}
-    first_rows = {}
+    result: dict[DetailColumn, str] = {}
+    first_rows: dict[DetailColumn, int] = {}
     for location, fields in rows:
         for name, raw in fields.items():
             column = PROGRAM_FIELDS[name]

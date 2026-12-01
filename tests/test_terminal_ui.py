@@ -13,7 +13,6 @@ from openpyxl import Workbook, load_workbook
 
 from calpads_to_nsc import calpads, workbook_review
 
-
 SGR = re.compile(r"\033\[[0-9;]*m")
 
 
@@ -56,6 +55,7 @@ class ReviewDisplayTest(unittest.TestCase):
             zip(
                 ("Acorn Academy", "Birch Academy", "Cedar Academy", "Delta Academy"),
                 ("NORTH HS", "SOUTH HS", "EAST HS", "WEST HS"),
+                strict=True,
             )
         )
         self.long_school = "MEADOW REGIONAL HIGH SCHOOL FOR APPLIED SCIENCES AND ENGINEERING"

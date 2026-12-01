@@ -12,12 +12,12 @@ from pathlib import Path
 
 from . import NON_AFFILIATION
 from .demographics import DEMOGRAPHIC_LABELS
-from .reports import completion_year_label, demographic_headers, folder_inputs, report_files, reporting_year
-from .workbook_review import open_workbook, terminal_style
 from .generate import ValidationError
-from .saved_file import show_file_check
 from .native_picker import DialogUnavailable, pick_path
+from .reports import completion_year_label, demographic_headers, folder_inputs, report_files, reporting_year
+from .saved_file import show_file_check
 from .terminal_input import FINISHED_AFTER_SAVE, PAUSED, RETURN_TO_MENU, Finished, answer
+from .workbook_review import open_workbook, terminal_style
 
 
 def preferences_path():

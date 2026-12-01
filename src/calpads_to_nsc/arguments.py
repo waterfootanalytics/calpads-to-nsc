@@ -30,6 +30,10 @@ def parse_arguments(arguments: Sequence[str]) -> argparse.Namespace:
         flags = {arg.split("=")[0] for arg in arguments if arg.startswith("--")}
         if args.report is not None or flags - {"--check-file", "--debug"}:
             parser.error("Use --check-file FILE on its own.")
+    elif args.create_demo:
+        flags = {arg.split("=")[0] for arg in arguments if arg.startswith("--")}
+        if args.report is not None or flags - {"--create-demo", "--debug"}:
+            parser.error("Use --create-demo DIR on its own.")
     elif args.report is None:
         parser.error("Choose a CALPADS report or folder.")
     validate_options(args)
@@ -83,6 +87,11 @@ def add_review_options(parser: argparse.ArgumentParser) -> None:
         default=[],
         metavar="CALPADS_NAME",
         help="Leave a named unresolved school out of a rehearsal or Graduate test file. Repeat for another school.",
+    )
+    parser.add_argument(
+        "--allow-shared-act-codes",
+        action="store_true",
+        help="Allow multiple CALPADS campuses to share one six-digit ACT code when authorized by your NSC agreement.",
     )
 
 
@@ -140,6 +149,12 @@ def add_policy_options(parser: argparse.ArgumentParser) -> None:
 def add_operations(parser: argparse.ArgumentParser) -> None:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check-file", type=Path, metavar="TXT", help="Check a saved graduates text file on its own.")
+    mode.add_argument(
+        "--create-demo",
+        type=Path,
+        metavar="DIR",
+        help="Create a folder of 100%% synthetic demo inputs under DIR/input for testing.",
+    )
     mode.add_argument("--check-headers", action="store_true", help="Check the field names in every CALPADS report.")
     mode.add_argument(
         "--create-crosswalk",

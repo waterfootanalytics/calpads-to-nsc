@@ -173,6 +173,14 @@ def main() -> None:
     if args.check_file:
         show_file_check(args.check_file)
         return
+    if args.create_demo:
+        from .core.demo import create_synthetic_demo
+
+        written = create_synthetic_demo(args.create_demo)
+        print(f"Synthetic demo inputs created in {(args.create_demo / 'input').resolve()}")
+        for name in sorted(written):
+            print(f"  {name}")
+        return
     if args.compare_dates:
         args.no_prompt = True
     paths = selected_reports(args)

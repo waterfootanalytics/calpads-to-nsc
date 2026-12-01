@@ -40,6 +40,7 @@ class Supplement:
     has_date_column: bool = False
     program_columns: tuple[str, ...] = ()
     program_rows: dict[str, list[ProgramRow]] = field(default_factory=dict)
+    skipped_rows: int = 0
 
     def program_fields(self, ssid: str) -> dict[DetailColumn, str]:
         return merged_program_fields(self.program_rows.get(ssid, []))
@@ -72,7 +73,7 @@ def add_supplement_row(result, location, labels, values):
         raise row_error(
             location, "The row has a different number of fields than the header. Check the CSV columns.", source
         )
-    row = dict(zip(labels, values))
+    row = dict(zip(labels, values, strict=True))
     try:
         flag = ferpa_flag(row.get("FERPABlock"))
     except ValidationError as exc:
@@ -95,9 +96,8 @@ def add_supplement_row(result, location, labels, values):
     return True
 
 
-def read_supplement(path):
+def read_supplement(path, *, quiet: bool = False):
     rows = located_rows(path, "District supplement")
-    skipped = False
     try:
         labels = supplement_columns(path, next(rows, (1, ()))[1])
         result = Supplement(
@@ -108,10 +108,10 @@ def read_supplement(path):
         for row_number, values in rows:
             if any(v is not None and str(v).strip() for v in values):
                 if not add_supplement_row(result, (path, row_number), labels, values):
-                    skipped = True
+                    result.skipped_rows += 1
     finally:
         rows.close()
-    if skipped:
+    if result.skipped_rows and not quiet:
         print("Skipped district supplement rows with a missing or malformed SSID and no indicated FERPA block.")
     return result
 

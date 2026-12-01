@@ -134,3 +134,15 @@ prepare-nsc-graduates --check-file "outputs/your-graduates-file.txt"
 ```
 
 The check reads the header, all 28 fields in each detail row, and the trailer. It checks field positions, lengths, dates, allowed values, and the total record count. A structural or field error returns a nonzero exit status and identifies the row or field. Warnings preserve the spelling of school and student names.
+
+## Create a synthetic demo folder
+
+Generate a complete set of 100% synthetic inputs under `DIR/input` to test the guided or scripted workflow safely without real student data:
+
+```sh
+prepare-nsc-graduates --create-demo ./demo-nsc
+```
+
+## Shared ACT codes
+
+When your NSC agreement authorizes reporting multiple CALPADS campuses under one six-digit ACT code, add `--allow-shared-act-codes` alongside `--check-crosswalk`, `--dry-run`, `--test-output`, or `--output`.

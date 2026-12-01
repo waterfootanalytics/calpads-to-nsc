@@ -186,9 +186,9 @@ class CrosswalkTest(unittest.TestCase):
                 rebuilt = self.path.with_name("rebuilt.xlsx")
                 edit = SchoolEdit("Match schools", "D13", "Former Lake Academy")
                 for operation in (
-                    lambda: self.validate(path=path, writing=True),
-                    lambda: create(rebuilt, self.labels, self.ref, "fingerprint", previous=path),
-                    lambda: save_choice(path, self.ref, edit, path.stat(), "LAKE HS (012346)"),
+                    lambda p=path: self.validate(path=p, writing=True),
+                    lambda r=rebuilt, p=path: create(r, self.labels, self.ref, "fingerprint", previous=p),
+                    lambda p=path, e=edit: save_choice(p, self.ref, e, p.stat(), "LAKE HS (012346)"),
                 ):
                     with self.assertRaisesRegex(ValidationError, "Create a new school review workbook"):
                         operation()

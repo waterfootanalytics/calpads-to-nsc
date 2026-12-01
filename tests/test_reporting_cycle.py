@@ -5,10 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from calpads_to_nsc.generate import ValidationError
 from calpads_to_nsc.graduates import eligible_graduates
 from calpads_to_nsc.reports import reporting_year
 from calpads_to_nsc.supplement import read_supplement
-from calpads_to_nsc.generate import ValidationError
 
 
 class ReportingCycleAndRowTest(unittest.TestCase):

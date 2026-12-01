@@ -3,7 +3,6 @@ from collections.abc import Mapping
 
 from .generate import DetailColumn
 
-
 DEMOGRAPHIC_LABELS = {
     "gender": "Gender",
     "ethnicity": "Race/ethnicity",

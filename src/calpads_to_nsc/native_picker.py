@@ -2,7 +2,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 MAC_DIALOG = """
 on run argv
     set dialogTitle to item 1 of argv

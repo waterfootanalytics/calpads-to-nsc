@@ -1,6 +1,5 @@
 from .generate import ValidationError
 
-
 PAUSED = 3
 FINISHED_AFTER_SAVE = 4
 RETURN_TO_MENU = 5
@@ -10,9 +9,10 @@ class Finished(Exception):
     pass
 
 
-def answer(prompt):
+def answer(prompt, *, allow_done_exit: bool = True):
     value = input(prompt).strip()
-    if value.casefold() in {"q", "quit", "exit", "close", "done"}:
+    exits = {"q", "quit", "exit", "close", "done"} if allow_done_exit else {"q", "quit", "exit", "close"}
+    if value.casefold() in exits:
         raise Finished()
     return value
 

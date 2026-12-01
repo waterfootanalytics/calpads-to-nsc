@@ -4,11 +4,12 @@ from contextlib import closing
 
 from openpyxl import load_workbook
 
-from .workbook_review import terminal_style
 from .crosswalk import EXCLUDE, FLAG, SchoolEdit, choices, decisions, suggestion, valid_reason, workbook_metadata
 from .generate import ValidationError
-from .storage import private_output_path, private_update_lock as commit_lock
+from .storage import private_output_path
+from .storage import private_update_lock as commit_lock
 from .terminal_input import answer
+from .workbook_review import terminal_style
 
 
 def heading(text):
@@ -150,7 +151,7 @@ def school_menu(path, reference, edit):
 def exclusion_choice(path, reference, edit, version, year):
     print(f"All graduates from {edit.label} will be left out of the test and full files.")
     while True:
-        reason = answer("School-level reason (no student details), or Return to go back > ")
+        reason = answer("School-level reason (no student details), or Return to go back > ", allow_done_exit=False)
         if not reason:
             return None
         if valid_reason(reason):

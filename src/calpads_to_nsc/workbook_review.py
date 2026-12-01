@@ -167,6 +167,7 @@ def terminal_school_review(path, labels, reference, digest, args, deferred):
                     deferred=deferred,
                     test_file=bool(args.test_output),
                     year=args.year,
+                    allow_shared_act_codes=getattr(args, "allow_shared_act_codes", False),
                 )
             except WorkbookEditsNeeded as exc:
                 if exc.excluded and exc.excluded != last_notice:
@@ -218,6 +219,7 @@ def read_excel_choices(path, labels, reference, digest, args, deferred, interact
             deferred=deferred,
             test_file=bool(args.test_output),
             year=args.year,
+            allow_shared_act_codes=getattr(args, "allow_shared_act_codes", False),
         )
     except WorkbookEditsNeeded as exc:
         stream = sys.stdout if args.create_crosswalk else sys.stderr

@@ -11,8 +11,7 @@ from unittest.mock import patch
 
 from openpyxl import Workbook
 
-from calpads_to_nsc import terminal_guide
-from calpads_to_nsc import native_picker
+from calpads_to_nsc import native_picker, terminal_guide
 from calpads_to_nsc.native_picker import DialogUnavailable
 
 

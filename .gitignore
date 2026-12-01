@@ -4,6 +4,7 @@
 !/.github/ISSUE_TEMPLATE/bug_report.yml
 !/.github/ISSUE_TEMPLATE/config.yml
 !/.github/dependabot.yml
+!/.github/workflows/publish.yml
 !/.github/workflows/test.yml
 !/.gitignore
 !/CHANGELOG.md
@@ -16,6 +17,7 @@
 !/pyproject.toml
 !/requirements.lock
 !/src/calpads_to_nsc/*.py
+!/src/calpads_to_nsc/core/*.py
 !/tests/test_*.py
 .venv/
 venv/

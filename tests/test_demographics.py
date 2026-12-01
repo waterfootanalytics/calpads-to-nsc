@@ -7,7 +7,6 @@ from calpads_to_nsc.demographics import DEMOGRAPHIC_LABELS, demographic_values
 from calpads_to_nsc.generate import DetailColumn
 from calpads_to_nsc.reports import demographic_headers, report_records
 
-
 BASE = ("School Name", "SSID", "Student Legal Name", "Birth Date", "Enrollment Exit Date", "School Completion Status")
 DETAIL = ("Example High", "0000000001", "Sample, Alex", "2008-01-01", "2026-06-12", "100")
 
