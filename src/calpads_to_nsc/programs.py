@@ -5,7 +5,6 @@ from pathlib import Path
 from .generate import DetailColumn
 from .reports import row_error
 
-
 PROGRAM_FIELDS = {
     "Grade8MathAssessment": DetailColumn.GRADE8_MATH_ASSESSMENT,
     "Grade8ELAAssessment": DetailColumn.GRADE8_ELA_ASSESSMENT,

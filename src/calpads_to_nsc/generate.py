@@ -6,7 +6,6 @@ from enum import IntEnum
 
 from .storage import private_output_path, publish_new
 
-
 DIPLOMAS = {
     "Endorsed/Advanced Diploma",
     "General Education Development Credential (GED)",

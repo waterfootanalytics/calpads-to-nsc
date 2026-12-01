@@ -9,7 +9,6 @@ from calpads_to_nsc.generate import ValidationError
 from calpads_to_nsc.reports import HEADER_ROW_LIMIT, folder_inputs, report_records
 from calpads_to_nsc.supplement import read_supplement
 
-
 FIELDS = ("School Name", "SSID", "Student Legal Name", "Birth Date", "Enrollment Exit Date", "School Completion Status")
 
 

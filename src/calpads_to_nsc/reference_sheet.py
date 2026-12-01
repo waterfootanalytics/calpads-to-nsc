@@ -33,56 +33,88 @@ def read_reference(path: Path) -> AccountReference:
         ) from None
 
 
-def read_account_document(path: Path) -> AccountReference:
-    suffix = path.suffix.lower()
-    if suffix == ".xls":
+def read_xls_reference(path: Path) -> AccountReference:
+    try:
+        import xlrd
+    except ImportError:
+        raise ValidationError("Install xlrd in your Python environment to read .xls account sheets.") from None
+    try:
+        book = xlrd.open_workbook(str(path), on_demand=True)
         try:
-            import xlrd
-        except ImportError:
-            raise ValidationError("Install xlrd in your Python environment to read .xls account sheets.") from None
-        try:
-            book = xlrd.open_workbook(str(path), on_demand=True)
-            try:
-                return excel_reference(
-                    (s.name, (s.row_values(i) for i in range(s.nrows))) for s in book.sheets() if s.visibility == 0
-                )
-            finally:
-                book.release_resources()
-        except (xlrd.biffh.XLRDError, xlrd.compdoc.CompDocError):
-            raise ValidationError("The .xls file could not be read. Export a fresh account sheet.") from None
-    if suffix == ".xlsx":
-        from openpyxl import load_workbook
-
-        book = load_workbook(path, read_only=True, data_only=True, keep_links=False)
-        try:
-            with ExitStack() as streams:
-                sheets = (
-                    (s.title, streams.enter_context(closing(s.iter_rows(values_only=True))))
-                    for s in book.worksheets
-                    if s.sheet_state == "visible"
-                )
-                return excel_reference(sheets)
+            return excel_reference(
+                (s.name, (s.row_values(i) for i in range(s.nrows))) for s in book.sheets() if s.visibility == 0
+            )
         finally:
-            book.close()
-    require(suffix == ".pdf", "Supply an NSC .xls, .xlsx or PDF account reference sheet.")
+            book.release_resources()
+    except (xlrd.biffh.XLRDError, xlrd.compdoc.CompDocError):
+        raise ValidationError("The .xls file could not be read. Export a fresh account sheet.") from None
+
+
+def read_xlsx_reference(path: Path) -> AccountReference:
+    from openpyxl import load_workbook
+
+    book = load_workbook(path, read_only=True, data_only=True, keep_links=False)
+    try:
+        with ExitStack() as streams:
+            sheets = (
+                (s.title, streams.enter_context(closing(s.iter_rows(values_only=True))))
+                for s in book.worksheets
+                if s.sheet_state == "visible"
+            )
+            return excel_reference(sheets)
+    finally:
+        book.close()
+
+
+def extract_pdf_with_pypdf(path: Path) -> str:
+    try:
+        from pypdf import PdfReader
+        from pypdf.errors import PdfReadError
+    except ImportError:
+        raise ValidationError("Install Poppler to read an account reference PDF.") from None
+    try:
+        reader = PdfReader(str(path))
+        pages = [page.extract_text(extraction_mode="layout") or "" for page in reader.pages]
+    except (PdfReadError, OSError, ValueError):
+        raise ValidationError("Unable to extract the reference PDF.") from None
+    return "\f".join(pages)
+
+
+def read_pdf_reference(path: Path) -> AccountReference:
+    used_pdftotext = True
     try:
         process = subprocess.run(
             ["pdftotext", "-layout", "-enc", "UTF-8", str(path.resolve()), "-"], capture_output=True, timeout=30
         )
     except FileNotFoundError:
-        raise ValidationError("Install Poppler to read an account reference PDF.") from None
+        if not path.is_file():
+            raise ValidationError("Install Poppler to read an account reference PDF.") from None
+        used_pdftotext = False
+        text = extract_pdf_with_pypdf(path)
     except subprocess.TimeoutExpired:
         raise ValidationError("Reference PDF extraction timed out.") from None
-    require(process.returncode == 0, "Unable to extract the reference PDF.")
+    else:
+        require(process.returncode == 0, "Unable to extract the reference PDF.")
+        text = process.stdout.decode("utf-8")
     try:
-        return parse_reference(process.stdout.decode("utf-8"))
+        return parse_reference(text)
     except ValidationError as exc:
-        if pdftotext_is_xpdf():
+        if used_pdftotext and pdftotext_is_xpdf():
             raise ValidationError(
                 f"{exc}\nThe pdftotext command is from Xpdf. Place Poppler’s executable directory ahead of Xpdf "
                 "on PATH and try again."
             ) from None
         raise
+
+
+def read_account_document(path: Path) -> AccountReference:
+    suffix = path.suffix.lower()
+    if suffix == ".xls":
+        return read_xls_reference(path)
+    if suffix == ".xlsx":
+        return read_xlsx_reference(path)
+    require(suffix == ".pdf", "Supply an NSC .xls, .xlsx or PDF account reference sheet.")
+    return read_pdf_reference(path)
 
 
 def pdftotext_is_xpdf() -> bool:

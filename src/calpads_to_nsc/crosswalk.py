@@ -4,13 +4,12 @@ from dataclasses import dataclass, field
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.workbook.defined_name import DefinedName
+from openpyxl.worksheet.datavalidation import DataValidation
 
 from .generate import ValidationError, require
-from .storage import private_output_path, publish_new
 from .reference_sheet import match_school
-
+from .storage import private_output_path, publish_new
 
 FLAG = "Flag for review"
 EXCLUDE = "Exclude from this submission"
@@ -336,6 +335,7 @@ def review_metadata(book, labels, digest, writing, deferred, test_file):
 class SchoolReview:
     names: dict
     directory: dict
+    allow_shared_act_codes: bool = False
     excluded: dict = field(default_factory=dict)
     schools: dict = field(default_factory=dict)
     used: dict = field(default_factory=dict)
@@ -377,7 +377,7 @@ class SchoolReview:
             self.issue(n, label, "Flagged (see Look up a school)" if selected == FLAG else "")
         else:
             code = self.directory[selected]
-            if code in self.used:
+            if not self.allow_shared_act_codes and code in self.used:
                 self.issue(n, label, f"same school as {self.used[code]}. Check both choices.")
             self.used.setdefault(code, f"D{n} ({label})")
             self.schools[label] = {"act_code": code, "nsc_school_name": self.names[code]}
@@ -406,10 +406,20 @@ class SchoolReview:
             raise WorkbookEditsNeeded(message, self.edits, self.excluded)
 
 
-def reviewed_config(path, labels, reference, digest, writing, deferred=frozenset(), test_file=False, year=None):
+def reviewed_config(
+    path,
+    labels,
+    reference,
+    digest,
+    writing,
+    deferred=frozenset(),
+    test_file=False,
+    year=None,
+    allow_shared_act_codes=False,
+):
     with closing(load_workbook(path, read_only=True, data_only=False, keep_links=False)) as book:
         meta = review_metadata(book, labels, digest, writing, deferred, test_file)
-        review = SchoolReview(reference["schools"], choices(reference))
+        review = SchoolReview(reference["schools"], choices(reference), allow_shared_act_codes=allow_shared_act_codes)
         review.check(decisions(book), labels, deferred, year is None or meta.get("Reporting cycle") == year)
     return {
         "account_number": reference["account_number"],

@@ -4,6 +4,23 @@ Create a National Student Clearinghouse (NSC) StudentTracker for High Schools Gr
 
 ## Download and install
 
+### Quick install (recommended)
+
+Install Python 3.11 or newer if needed, then run with [`uv`](https://docs.astral.sh/uv/) or `pipx` without cloning the repository:
+
+```sh
+uvx --from calpads-to-nsc prepare-nsc-graduates
+```
+
+Or install it as an isolated CLI command:
+
+```sh
+pipx install calpads-to-nsc
+prepare-nsc-graduates
+```
+
+### Install from a release ZIP
+
 1. Install Python 3.11 or newer if you need it. [Download Python](https://www.python.org/downloads/)
 2. Download **Source code (zip)** for the version you want from [Releases](https://github.com/waterfootanalytics/calpads-to-nsc/releases). Extract it and open the folder containing this README and `pyproject.toml`.
 3. Open a terminal in that folder and run the commands for your computer. On macOS, open Terminal, type `cd` followed by a space, drag the folder into the window, and press Return. On Windows, right-click inside the folder in File Explorer and choose **Open in Terminal**.
@@ -24,6 +41,16 @@ py -3 -m venv .venv
 python -m pip install .
 ```
 
+## Try it in 60 seconds (synthetic demo)
+
+To test the workflow with 100% synthetic data before touching real student records:
+
+```sh
+prepare-nsc-graduates --create-demo ./demo-nsc
+cd ./demo-nsc
+prepare-nsc-graduates
+```
+
 ## Gather your files
 
 Create a folder for the graduating class. Inside it, create a folder named `input` and put these files directly inside it. You can keep their original names.
@@ -31,7 +58,7 @@ Create a folder for the graduating class. Inside it, create a folder named `inpu
 | File | What to use |
 | --- | --- |
 | **CALPADS reports** | The certified **1.23 Graduates and Completers Student List** for the reporting year. Use one flat file per school or a combined list. Accepted formats are `.xlsx`, `.csv`, `.tsv` and `.txt`. |
-| **NSC Account Reference Sheet** | Download the sheet for your agreement from **Accounts and Settings** in StudentTracker. Use the original Excel file (`.xls` or `.xlsx`) or an NSC PDF with selectable text. PDF input uses Poppler’s `pdftotext` command. [PDF setup](docs/troubleshooting.md#the-pdf-account-sheet-will-not-open) |
+| **NSC Account Reference Sheet** | Download the sheet for your agreement from **Accounts and Settings** in StudentTracker. Use the original Excel file (`.xls` or `.xlsx`) or an NSC PDF with selectable text. Text PDFs work out of the box using pure-Python extraction (with optional Poppler `pdftotext` support). [PDF setup](docs/troubleshooting.md#the-pdf-account-sheet-will-not-open) |
 | **District supplement** (optional) | A CSV keyed by `SSID`. Include any district diploma dates, FERPA blocks, assessment results, math semesters, dual enrollment or program codes you have. For diploma dates and FERPA blocks, use the headings `SSID,GraduationDate,FERPABlock`. [Prepare a supplement](docs/district-supplement.md) |
 
 ## Run the guide
@@ -131,7 +158,11 @@ If your inputs omit the FERPA block column, the guide asks you to confirm there 
 
 At the upload instructions, **O** opens the website, **M** takes you back to the main menu, and **Enter** finishes and exits. If you exit after the test, run `prepare-nsc-graduates` again when you’re ready for option **3**. Both files are in the class’s `outputs` folder, next to `input`. Choose **7** to check the layout of a saved test or full text file. The guide also checks the file when you request upload instructions. To review a previously saved full file and see its upload instructions again, choose **5**.
 
-[File formats](docs/file-formats.md) · [Command-line reference](docs/command-line.md) · [Troubleshooting](docs/troubleshooting.md)
+[File formats](docs/file-formats.md) · [Command-line reference](docs/command-line.md) · [Python API](docs/python-api.md) · [Troubleshooting](docs/troubleshooting.md)
+
+## Cloud UI & District Integration
+
+Maintained by [Waterfoot Analytics](https://waterfootanalytics.com/). Need a browser-based drag-and-drop upload workflow or automated SIS/warehouse integration running inside your district's own Google Cloud, AWS, or Azure environment? Visit [waterfootanalytics.com](https://waterfootanalytics.com/).
 
 ## License
 

@@ -10,8 +10,8 @@ from unittest.mock import patch
 
 from openpyxl import load_workbook
 
-from calpads_to_nsc.crosswalk import EXCLUDE, SchoolEdit, create, reviewed_config
 from calpads_to_nsc import terminal_schools
+from calpads_to_nsc.crosswalk import EXCLUDE, SchoolEdit, create, reviewed_config
 from calpads_to_nsc.terminal_input import Finished
 
 

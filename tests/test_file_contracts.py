@@ -14,7 +14,6 @@ from calpads_to_nsc.reference_sheet import read_reference
 from calpads_to_nsc.reports import columns, cycle_for_exit
 from calpads_to_nsc.supplement import read_supplement
 
-
 REPORT_COLUMNS = (
     "School Name",
     "SSID",

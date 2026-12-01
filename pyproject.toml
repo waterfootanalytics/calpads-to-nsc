@@ -25,11 +25,12 @@ authors = [{name = "Waterfoot Analytics"}]
 dependencies = [
     "defusedxml>=0.7.1,<1",
     "openpyxl>=3.1.5,<4",
+    "pypdf>=5.0,<8",
     "xlrd>=2.0.2,<3",
 ]
 
 [project.optional-dependencies]
-dev = ["ruff==0.17.6"]
+dev = ["mypy>=1.11", "ruff==0.17.6"]
 
 [project.urls]
 Changelog = "https://github.com/waterfootanalytics/calpads-to-nsc/blob/main/CHANGELOG.md"
@@ -46,7 +47,7 @@ version = {attr = "calpads_to_nsc.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["calpads_to_nsc"]
+include = ["calpads_to_nsc", "calpads_to_nsc.*"]
 namespaces = false
 
 [tool.setuptools]
@@ -57,7 +58,23 @@ target-version = "py311"
 line-length = 120
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "E501", "C901"]
+select = ["E4", "E7", "E9", "F", "E501", "C901", "I", "B", "UP"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["calpads_to_nsc.core.*"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_return_any = true
+no_implicit_optional = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["openpyxl", "openpyxl.*", "xlrd", "xlrd.*"]
+ignore_missing_imports = true

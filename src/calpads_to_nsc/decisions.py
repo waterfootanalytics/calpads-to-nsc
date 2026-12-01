@@ -2,7 +2,6 @@ from .decision_store import DecisionStore, fingerprint
 from .generate import DIPLOMAS, ValidationError
 from .terminal_input import ask_graduation_decision
 
-
 PENDING = object()
 
 

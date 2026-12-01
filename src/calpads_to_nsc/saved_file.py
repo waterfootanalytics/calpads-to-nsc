@@ -2,10 +2,10 @@ import re
 from pathlib import Path
 
 from .demographics import ETHNICITY
-from .generate import DIPLOMAS, DetailColumn as Col, ValidationError, day, require
+from .generate import DIPLOMAS, ValidationError, day, require
+from .generate import DetailColumn as Col
 from .programs import valid_program_code
 from .reference_sheet import registered_name
-
 
 NAME_NOTICE = (
     "NSC specifies letters only in first and middle names (C and D). "
