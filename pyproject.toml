@@ -30,7 +30,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["mypy>=1.11", "ruff==0.17.6"]
+dev = ["mypy>=1.11", "ruff==0.17.8"]
 
 [project.urls]
 Changelog = "https://github.com/waterfootanalytics/calpads-to-nsc/blob/main/CHANGELOG.md"
